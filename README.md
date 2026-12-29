@@ -400,5 +400,3 @@ This is a college demonstration, not a production medical system. It stores synt
 - [REST API and error examples](docs/API.md)
 - [Test results](docs/TEST_RESULTS.md)
 - [Viva questions](docs/VIVA.md)
-#   H o s p i t a l M a n a g e m e n t  
- 
