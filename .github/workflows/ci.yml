@@ -1,0 +1,51 @@
+name: Java 25 build and MongoDB integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and unit tests
+        run: ./mvnw -B clean verify
+      - name: Real MongoDB integration test
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hospital_appointments_ci
+          MONGODB_DATABASE: hospital_appointments_ci
+          ADMIN_EMAIL: admin@hospital.local
+          ADMIN_PASSWORD: ChangeThisLocalDemo123!
+          TEST_ADMIN_EMAIL: admin@hospital.local
+          TEST_ADMIN_PASSWORD: ChangeThisLocalDemo123!
+        run: |
+          java -jar target/hospital-appointment-system-1.0.0.jar > app.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/api/doctors | python3 -c 'import json,sys; assert len(json.load(sys.stdin)) >= 6'; then
+              python3 scripts/smoke_test.py http://127.0.0.1:8080
+              exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1

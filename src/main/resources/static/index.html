@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#0c4657">
+ <title>CarePoint · Hospital Appointment System</title>
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/styles.css">
+ <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="header">
+ <div class="header-inner">
+  <button class="brand" data-page="home" aria-label="CarePoint home"><span class="brand-mark">+</span><span>CarePoint<span class="brand-caption">HOSPITAL APPOINTMENTS</span></span></button>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <div id="account-actions" class="account-actions"></div>
+ </div>
+</header>
+<main class="shell">
+ <div id="global-error" class="notice error" hidden role="alert"></div>
+ <section id="home" class="page">
+  <div class="hero">
+   <div class="hero-copy"><span class="overline"><span class="pulse"></span> YOUR HEALTH, YOUR TIME</span><h1>Better care.<br> <em>Less waiting.</em></h1><p>Find the right specialist, see real-time availability and book your hospital appointment in minutes.</p><div class="hero-actions"><button class="button primary" data-page="book">Book an appointment <span aria-hidden="true">→</span></button><button class="button light" id="browse-doctors">Meet our doctors</button></div><div class="hero-small"><span>✓</span> Private patient account &nbsp; <span>✓</span> Instant appointment ID</div></div>
+   <div class="hero-visual" aria-label="Illustration of an appointment booking">
+       <div class="visual-orbit"></div><div class="visual-plus">+</div>
+       <div class="calendar-card">
+        <div class="calendar-head"><div class="med-icon">+</div><div><small>APPOINTMENT</small><b>Your visit</b></div><span class="badge available">Available</span></div>
+        <div class="calendar-title">Choose a time</div>
+        <div class="calendar-days"><span>Mon<br><b>12</b></span><span>Tue<br><b>13</b></span><span class="selected-day">Wed<br><b>14</b></span><span>Thu<br><b>15</b></span><span>Fri<br><b>16</b></span></div>
+        <div class="demo-slots"><span>09:00</span><span class="selected-slot">10:30</span><span>11:00</span></div>
+        <div class="calendar-bottom"><span class="circle-check">✓</span><div><b>Appointment confirmed</b><small>Illustrative preview</small></div></div>
+       </div>
+       <div class="float-card"><span class="mini-dot"></span><div><b>Live availability</b><small>Powered by your database</small></div></div>
+   </div>
+  </div>
+  <div class="service-strip"><div><span class="strip-icon">⌕</span><div><b>Find a doctor</b><small>Explore specialties</small></div></div><div><span class="strip-icon">▦</span><div><b>Pick your slot</b><small>Real-time booking availability</small></div></div><div><span class="strip-icon">✓</span><div><b>Manage your visit</b><small>Track or change appointments</small></div></div></div>
+  <div class="section-heading" id="doctors-section"><div><span class="overline muted">OUR SPECIALISTS</span><h2>Find the right care for you.</h2></div><div class="search-control"><label for="doctor-search" class="sr-only">Search doctors</label><input id="doctor-search" placeholder="Search doctor or specialty"></div></div>
+  <div id="doctor-cards" class="doctor-grid"><div class="panel loading">Loading specialists…</div></div>
+  <div class="info-section"><div><span class="overline muted">SIMPLE AND SECURE</span><h2>Your hospital visit in three steps.</h2></div><ol><li><span>01</span><div><b>Create a patient account</b><p>Register with your basic details.</p></div></li><li><span>02</span><div><b>Choose available doctor and time</b><p>The system prevents conflicting appointments.</p></div></li><li><span>03</span><div><b>Get your appointment ID</b><p>Use your account to view appointments or reschedule.</p></div></li></ol></div>
+ </section>
+ <section id="auth" class="page" hidden>
+  <div class="auth-layout">
+   <aside class="auth-promo"><span class="overline">PATIENT PORTAL</span><h1>Your care,<br><em>one place.</em></h1><p>Register once. Book appointments, manage your schedule and receive meaningful updates from your hospital.</p><div class="auth-feature"><span>✓</span> Secure password hashing</div><div class="auth-feature"><span>✓</span> Personal appointment history</div><div class="auth-feature"><span>✓</span> Real-time slot validation</div><p class="small">Educational project with fictional doctor profiles. Use synthetic patient details for demonstrations.</p></aside>
+   <div class="panel auth-panel">
+    <div class="tabs" role="group" aria-label="Account type"><button id="login-tab" class="tab active" type="button" data-auth="login">Sign in</button><button id="register-tab" class="tab" type="button" data-auth="register">Create account</button></div>
+    <form id="login-form">
+     <h2>Welcome back</h2><p>Sign in as a patient or hospital administrator.</p>
+     <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com" maxlength="120"></label>
+     <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="72" placeholder="Enter password"></label>
+     <div class="form-error" id="login-error" role="alert" hidden></div><button type="submit" class="button primary full">Sign in <span>→</span></button>
+     <p class="small center">New patient? <button type="button" class="text-link" data-auth="register">Create an account</button></p>
+    </form>
+    <form id="register-form" hidden>
+     <h2>Register as a patient</h2><p>Enter your details to start booking.</p>
+     <label>Full name<input name="name" autocomplete="name" minlength="2" maxlength="80" required placeholder="Full name"></label>
+     <div class="form-row"><label>Age<input name="age" type="number" min="1" max="120" required placeholder="Age"></label><label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></label></div>
+     <label>Phone number<input name="phone" type="tel" autocomplete="tel" required pattern="[+]?[0-9]{10,15}" placeholder="10-digit phone number"></label>
+     <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com"></label>
+     <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></label>
+     <div class="form-error" id="register-error" role="alert" hidden></div><button type="submit" class="button primary full">Create patient account</button>
+     <p class="small center">Already registered? <button type="button" class="text-link" data-auth="login">Sign in</button></p>
+    </form>
+   </div>
+  </div>
+ </section>
+ <section id="dashboard" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">PATIENT DASHBOARD</span><h1 id="welcome">Welcome back</h1><p>Here's an overview of your hospital visits.</p></div><button class="button primary" data-page="book">+ Book appointment</button></div>
+  <div id="patient-stats" class="stats"></div>
+  <div class="dashboard-layout"><div class="panel"><div class="panel-heading"><h2>Upcoming appointments</h2><button class="text-link" data-page="appointments">View all →</button></div><div id="upcoming"></div></div><aside class="panel profile-card"><div class="avatar big" id="profile-avatar">P</div><h2 id="profile-name">Patient</h2><p class="muted" id="profile-email"></p><dl id="profile-details"></dl><div class="notice info">Your bookings are private to your account and hospital administrators.</div></aside></div>
+ </section>
+ <section id="book" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">APPOINTMENT BOOKING</span><h1 id="booking-title">Book an appointment</h1><p id="booking-subtitle">Choose your specialist and a free 30-minute consultation slot.</p></div><button id="booking-back" class="button secondary" data-page="home">Browse doctors</button></div>
+  <div class="booking-layout"><form id="booking-form" class="panel">
+   <div class="step-label"><span>1</span><b>Select specialist</b></div><label>Doctor<select name="doctorId" id="booking-doctor" required><option value="">Select a doctor</option></select></label>
+   <div class="step-label"><span>2</span><b>Choose date &amp; time</b></div><label>Appointment date (IST)<input type="date" name="date" id="booking-date" required></label><div id="slots" class="slots"><p>Select a doctor and date first.</p></div><p class="small">Slots run Monday–Saturday, 9 AM–5 PM, excluding 1–2 PM lunch. All times are India Standard Time.</p>
+   <div id="reason-row"><div class="step-label"><span>3</span><b>Add visit information</b></div><label>Reason for visit <span class="optional">optional</span><textarea name="reason" maxlength="250" placeholder="Keep it brief (use fictional information for demos)."></textarea></label></div>
+   <div class="form-error" id="booking-error" role="alert" hidden></div>
+   <button type="submit" class="button primary full" id="booking-submit" disabled>Confirm appointment →</button>
+   <button type="button" class="button secondary full margin-top" id="reschedule-cancel" hidden>Cancel rescheduling</button>
+  </form>
+   <aside class="panel summary"><span class="overline muted">BOOKING SUMMARY</span><h2>Appointment details</h2><div id="summary-details" class="summary-empty">Your doctor, time and consultation fee will appear here.</div><div class="notice info">This demo records appointments only. No online payment is collected.</div><div class="notice warning">Duplicate doctor or patient bookings are rejected by the real database.</div></aside>
+  </div>
+ </section>
+ <section id="appointments" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">YOUR VISITS</span><h1>My appointments</h1><p>View, search, reschedule or cancel your upcoming visits.</p></div><button data-page="book" class="button primary">+ New appointment</button></div>
+  <div id="appointment-feedback" class="notice success" hidden role="status"></div>
+  <div class="panel lookup-panel"><div><h2>Find by appointment ID</h2><p class="small">Enter your unique ID to look up your own booking.</p></div><form id="id-lookup"><label class="sr-only" for="appointment-id">Appointment ID</label><input id="appointment-id" name="id" placeholder="APT-XXXXXXXXXXXX" required><button class="button primary" type="submit">Find appointment</button></form><div id="lookup-error" class="form-error" role="alert" hidden></div><div id="lookup-result"></div></div>
+  <div class="panel"><div class="panel-heading"><h2>Appointment history</h2><label class="inline-label">Filter <select id="patient-filter"><option value="all">All statuses</option><option value="BOOKED">Booked</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option></select></label></div><div id="patient-appointments"></div></div>
+ </section>
+ <section id="admin" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">ADMINISTRATION</span><h1>Hospital dashboard</h1><p>Monitor appointments, doctors and patient registrations.</p></div><button class="button secondary" id="admin-refresh">↻ Refresh</button></div>
+  <div id="admin-stats" class="stats"></div>
+  <div class="panel"><div class="panel-heading"><div><h2>Appointment management</h2><p class="small">Search by appointment ID, doctor or patient. Update statuses when appropriate.</p></div><button class="button secondary" data-page="admin-doctors">Manage doctors →</button></div>
+   <div class="filter-row"><label>Search<input id="admin-search" placeholder="Appointment ID / patient / doctor"></label><label>Status<select id="admin-status"><option value="all">All statuses</option><option value="BOOKED">Booked</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option></select></label></div>
+   <div id="admin-error" class="form-error" role="alert" hidden></div><div id="admin-appointments"></div>
+  </div>
+ </section>
+ <section id="admin-doctors" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">ADMINISTRATION / SPECIALISTS</span><h1>Manage doctors</h1><p>Add and update fictional doctor profiles and availability.</p></div><button id="new-doctor" class="button primary">+ Add doctor</button></div>
+  <form id="doctor-editor" class="panel doctor-editor" hidden><h2 id="doctor-editor-title">Add doctor</h2><div class="form-row"><label>Name<input name="name" required minlength="2" maxlength="80" placeholder="Dr. Name"></label><label>Specialty<input name="specialty" required minlength="2" maxlength="80" placeholder="Specialization"></label></div><div class="form-row"><label>Years of experience<input name="experienceYears" type="number" min="0" max="65" required></label><label>Consultation fee (₹)<input name="consultationFee" type="number" min="0" max="100000" required></label></div><label>Short bio<textarea name="bio" maxlength="400"></textarea></label><label class="check-label"><input type="checkbox" name="active" checked> Accept appointments</label><div id="doctor-error" class="form-error" role="alert" hidden></div><div class="button-row"><button class="button primary" type="submit">Save doctor</button><button class="button secondary" type="button" id="doctor-cancel">Cancel</button></div></form>
+  <div id="admin-doctor-list" class="doctor-grid"></div>
+ </section>
+ <section id="admin-patients" class="page" hidden>
+  <div class="page-heading"><div><span class="overline muted">ADMINISTRATION / PATIENTS</span><h1>Registered patients</h1><p>Accounts registered in the hospital database.</p></div></div>
+  <div class="panel"><div class="panel-heading"><h2>Patient directory</h2><input id="patient-search" type="search" placeholder="Search name or email" aria-label="Search patients"></div><div class="table-wrap" id="patient-directory"></div></div>
+ </section>
+</main>
+<footer class="footer"><div><b>CarePoint <span>+</span></b><p>Hospital Appointment System · Java 25 / Spring Boot / MongoDB</p></div><p>Educational demonstration. Fictional doctors. Do not use real medical or patient data.</p></footer>
+<div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
